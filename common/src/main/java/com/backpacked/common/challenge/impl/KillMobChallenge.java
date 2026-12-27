@@ -1,0 +1,100 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.common.challenge.impl;
+
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.backpacked.common.challenge.Challenge;
+import com.backpacked.common.challenge.ChallengeSerializer;
+import com.backpacked.common.tracker.IProgressTracker;
+import com.backpacked.common.tracker.ProgressFormatter;
+import com.backpacked.common.tracker.impl.CountProgressTracker;
+import com.backpacked.data.unlock.UnlockManager;
+import com.backpacked.util.Utils;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.Optional;
+
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+public class KillMobChallenge extends Challenge
+{
+    public static final ChallengeSerializer<KillMobChallenge> SERIALIZER = new ChallengeSerializer<>(
+        Utils.id("kill_mob"),
+        RecordCodecBuilder.mapCodec(builder -> {
+            return builder.group(EntityPredicate.CODEC.optionalFieldOf("mob").forGetter(challenge -> {
+                return challenge.entity;
+            }), ItemPredicate.CODEC.optionalFieldOf("item").forGetter(challenge -> {
+                return challenge.item;
+            }), ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(challenge -> {
+                return challenge.count;
+            })).apply(builder, KillMobChallenge::new);
+        })
+    );
+
+    private final Optional<EntityPredicate> entity;
+    private final Optional<ItemPredicate> item;
+    private final int count;
+
+    public KillMobChallenge(Optional<EntityPredicate> entity, Optional<ItemPredicate> item, int count)
+    {
+        super();
+        this.entity = entity;
+        this.item = item;
+        this.count = count;
+    }
+
+    @Override
+    public ChallengeSerializer<?> getSerializer()
+    {
+        return SERIALIZER;
+    }
+
+    @Override
+    public IProgressTracker createProgressTracker(ProgressFormatter formatter, Identifier backpackId)
+    {
+        return new Tracker(this.count, formatter, this.entity, this.item);
+    }
+
+    public static class Tracker extends CountProgressTracker
+    {
+        private final Optional<EntityPredicate> entityPredicate;
+        private final Optional<ItemPredicate> itemPredicate;
+
+        private Tracker(int maxCount, ProgressFormatter formatter, Optional<EntityPredicate> entityPredicate, Optional<ItemPredicate> itemPredicate)
+        {
+            super(maxCount, formatter);
+            this.entityPredicate = entityPredicate;
+            this.itemPredicate = itemPredicate;
+        }
+
+        private boolean test(LivingEntity entity, ItemStack stack, ServerPlayer player)
+        {
+            return this.entityPredicate.map(p -> p.matches(player, entity)).orElse(true) && this.itemPredicate.map(p -> p.test(stack)).orElse(true);
+        }
+
+        // Called via LivingEntityMixin and ServerPlayerMixin
+        public static void onLivingEntityDeath(LivingEntity entity, DamageSource source)
+        {
+            Entity cause = source.getEntity();
+            if(cause != null && cause.getType() == EntityTypes.PLAYER)
+            {
+                ServerPlayer player = (ServerPlayer) cause;
+                UnlockManager.getIncompleteTrackers(player, Tracker.class).forEach(tracker -> {
+                    ItemStack heldItem = player.getMainHandItem();
+                    if(tracker.test(entity, heldItem, player))
+                    {
+                        tracker.increment(player);
+                    }
+                });
+            }
+        }
+    }
+}

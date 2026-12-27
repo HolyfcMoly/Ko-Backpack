@@ -1,0 +1,73 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.client;
+
+import com.google.common.collect.ImmutableList;
+import com.backpacked.client.backpack.ClientBackpack;
+import com.backpacked.client.backpack.ModelMeta;
+import com.backpacked.common.backpack.Backpack;
+import com.backpacked.common.backpack.BackpackManager;
+import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ClientRegistry
+{
+    private static ClientRegistry instance;
+
+    public static ClientRegistry instance()
+    {
+        if(instance == null)
+        {
+            instance = new ClientRegistry();
+        }
+        return instance;
+    }
+
+    private Map<Identifier, ClientBackpack> backpacks = new HashMap<>();
+    private Map<Identifier, ModelMeta> modelMetaMap = new HashMap<>();
+
+    public void updateBackpacks(List<Backpack> backpacks)
+    {
+        this.backpacks.clear();
+        backpacks.forEach(backpack -> {
+            this.backpacks.put(backpack.getId(), new ClientBackpack(backpack));
+        });
+    }
+
+    @Nullable
+    public ClientBackpack getBackpack(Identifier id)
+    {
+        return this.backpacks.get(id);
+    }
+
+    @Nullable
+    public ClientBackpack getBackpackOrDefault(Identifier id)
+    {
+        // Try getting the backpack with the given id
+        ClientBackpack backpack = this.backpacks.get(id);
+        if(backpack != null)
+        {
+            return backpack;
+        }
+        // Otherwise get the default cosmetic.
+        return this.backpacks.get(BackpackManager.getDefaultOrFallbackCosmetic());
+    }
+
+    public List<ClientBackpack> getBackpacks()
+    {
+        return ImmutableList.copyOf(this.backpacks.values());
+    }
+
+    public void updateModelMeta(Map<Identifier, ModelMeta> map)
+    {
+        this.modelMetaMap = map;
+    }
+
+    public ModelMeta getModelMeta(Backpack backpack)
+    {
+        return this.modelMetaMap.getOrDefault(backpack.getId(), ModelMeta.DEFAULT);
+    }
+}

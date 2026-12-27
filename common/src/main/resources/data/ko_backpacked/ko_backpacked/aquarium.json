@@ -1,0 +1,11 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:incomplete_complete",
+        "challenge": {
+            "type": "ko_backpacked:breed_animal",
+            "animal": {
+                "minecraft:entity_type": "minecraft:axolotl"
+            }
+        }
+    }
+}

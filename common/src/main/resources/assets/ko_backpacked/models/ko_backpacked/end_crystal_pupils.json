@@ -1,0 +1,149 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/end_crystal",
+  "particle": "ko_backpacked:backpack/end_crystal"
+ },
+ "components": [
+  {
+   "from": [
+    4.72,
+    5.74,
+    12.141
+   ],
+   "to": [
+    5.54,
+    6.56,
+    12.2558
+   ],
+   "light_emission": 15,
+   "shade_direction_override": "up",
+   "faces": {
+    "south": {
+     "uv": [
+      6.625,
+      7.25,
+      6.875,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      7.125,
+      7.25,
+      7.375,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      11.375,
+      7.25,
+      11.5,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      11.375,
+      7.25,
+      11.5,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      6.25,
+      8.5,
+      6.5,
+      8.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      6.75,
+      8.5,
+      7,
+      8.625
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    10.46,
+    5.74,
+    12.141
+   ],
+   "to": [
+    11.28,
+    6.56,
+    12.2558
+   ],
+   "light_emission": 15,
+   "shade_direction_override": "up",
+   "faces": {
+    "south": {
+     "uv": [
+      7.625,
+      7.25,
+      7.875,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      8.125,
+      7.25,
+      8.375,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      11.75,
+      7.25,
+      11.875,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      11.75,
+      7.25,
+      11.875,
+      7.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      7.25,
+      8.5,
+      7.5,
+      8.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      8.5,
+      8,
+      8.625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

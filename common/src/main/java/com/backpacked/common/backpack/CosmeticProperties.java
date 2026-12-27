@@ -1,0 +1,52 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.common.backpack;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+
+import java.util.Optional;
+
+public record CosmeticProperties(Optional<Identifier> cosmetic, boolean showWithElytra, boolean showEffects, Optional<Identifier> frame)
+{
+    public static final CosmeticProperties DEFAULT = new CosmeticProperties(Optional.empty(), false, true, Optional.empty());
+
+    public static final Codec<CosmeticProperties> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+        Identifier.CODEC.optionalFieldOf("cosmetic").forGetter(o -> o.cosmetic),
+        Codec.BOOL.fieldOf("show_with_elytra").forGetter(o -> o.showWithElytra),
+        Codec.BOOL.fieldOf("show_effects").forGetter(o -> o.showEffects),
+        Identifier.CODEC.optionalFieldOf("frame").forGetter(o -> o.frame)
+    ).apply(builder, CosmeticProperties::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, CosmeticProperties> STREAM_CODEC = StreamCodec.composite(
+        Identifier.STREAM_CODEC.apply(ByteBufCodecs::optional), CosmeticProperties::cosmetic,
+        ByteBufCodecs.BOOL, CosmeticProperties::showWithElytra,
+        ByteBufCodecs.BOOL, CosmeticProperties::showEffects,
+        Identifier.STREAM_CODEC.apply(ByteBufCodecs::optional), CosmeticProperties::frame,
+        CosmeticProperties::new
+    );
+
+    public CosmeticProperties setCosmetic(Identifier model)
+    {
+        return new CosmeticProperties(Optional.of(model), this.showWithElytra, this.showEffects, this.frame);
+    }
+
+    public CosmeticProperties setShowWithElytra(boolean showWithElytra)
+    {
+        return new CosmeticProperties(this.cosmetic, showWithElytra, this.showEffects, this.frame);
+    }
+
+    public CosmeticProperties setShowEffects(boolean showEffects)
+    {
+        return new CosmeticProperties(this.cosmetic, this.showWithElytra, showEffects, this.frame);
+    }
+
+    /** The look of the backpack menu, empty for the default one */
+    public CosmeticProperties setFrame(Optional<Identifier> frame)
+    {
+        return new CosmeticProperties(this.cosmetic, this.showWithElytra, this.showEffects, frame);
+    }
+}

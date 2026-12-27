@@ -1,0 +1,79 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/aquarium",
+  "particle": "ko_backpacked:backpack/aquarium"
+ },
+ "components": [
+  {
+   "from": [
+    7.7875,
+    0,
+    8
+   ],
+   "to": [
+    8.2125,
+    0.425,
+    8.255
+   ],
+   "light_emission": 15,
+   "shade_direction_override": "up",
+   "faces": {
+    "south": {
+     "uv": [
+      3.875,
+      8,
+      4,
+      8.125
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      4.25,
+      8,
+      4.375,
+      8.125
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      4.25,
+      8,
+      4.375,
+      8.125
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      4.25,
+      8,
+      4.375,
+      8.125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      4.625,
+      8,
+      4.75,
+      8.125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      4.25,
+      8,
+      4.375,
+      8.125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

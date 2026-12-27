@@ -1,0 +1,14 @@
+{
+  "gui": {
+    "scaling": {
+      "type": "tile",
+      "width": 44,
+      "height": 12
+    }
+  },
+  "animation": {
+    "frametime": 3,
+    "width": 44,
+    "height": 12
+  }
+}

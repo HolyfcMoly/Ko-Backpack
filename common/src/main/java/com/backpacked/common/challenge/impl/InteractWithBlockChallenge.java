@@ -1,0 +1,107 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.common.challenge.impl;
+
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.backpacked.common.challenge.Challenge;
+import com.backpacked.common.challenge.ChallengeSerializer;
+import com.backpacked.common.challenge.PredicateUtils;
+import com.backpacked.common.tracker.IProgressTracker;
+import com.backpacked.common.tracker.ProgressFormatter;
+import com.backpacked.common.tracker.impl.CountProgressTracker;
+import com.backpacked.data.unlock.UnlockManager;
+import com.backpacked.event.BackpackedEvents;
+import com.backpacked.util.Utils;
+import net.minecraft.advancements.predicates.BlockPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
+
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+public class InteractWithBlockChallenge extends Challenge
+{
+    public static final ChallengeSerializer<InteractWithBlockChallenge> SERIALIZER = new ChallengeSerializer<>(
+        Utils.id("interact_with_block"),
+        RecordCodecBuilder.mapCodec(builder -> {
+            return builder.group(BlockPredicate.CODEC.optionalFieldOf("block").forGetter(challenge -> {
+                return challenge.block;
+            }), ItemPredicate.CODEC.optionalFieldOf("item").forGetter(challenge -> {
+                return challenge.item;
+            }), EntityPredicate.CODEC.optionalFieldOf("player").forGetter(challenge -> {
+                return challenge.entity;
+            }), ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(challenge -> {
+                return challenge.count;
+            })).apply(builder, InteractWithBlockChallenge::new);
+        })
+    );
+
+    private final Optional<BlockPredicate> block;
+    private final Optional<ItemPredicate> item;
+    private final Optional<EntityPredicate> entity;
+    private final int count;
+
+    public InteractWithBlockChallenge(Optional<BlockPredicate> block, Optional<ItemPredicate> item, Optional<EntityPredicate> entity, int count)
+    {
+        super();
+        this.block = block;
+        this.item = item;
+        this.entity = entity;
+        this.count = count;
+    }
+
+    @Override
+    public ChallengeSerializer<?> getSerializer()
+    {
+        return SERIALIZER;
+    }
+
+    @Override
+    public IProgressTracker createProgressTracker(ProgressFormatter formatter, Identifier backpackId)
+    {
+        return new Tracker(this.count, formatter, this.block, this.item, this.entity);
+    }
+
+    public static class Tracker extends CountProgressTracker
+    {
+        private final Optional<BlockPredicate> block;
+        private final Optional<ItemPredicate> item;
+        private final Optional<EntityPredicate> entity;
+
+        private Tracker(int maxCount, ProgressFormatter formatter, Optional<BlockPredicate> block, Optional<ItemPredicate> item, Optional<EntityPredicate> entity)
+        {
+            super(maxCount, formatter);
+            this.block = block;
+            this.item = item;
+            this.entity = entity;
+        }
+
+        private boolean test(BlockState state, ItemStack stack, ServerPlayer player)
+        {
+            return PredicateUtils.match(this.block, state, null) && PredicateUtils.match(this.item, stack) && PredicateUtils.match(this.entity, player);
+        }
+
+        public static void registerEvent()
+        {
+            // Only capture the compound tag of the block entity if we need to
+            BackpackedEvents.INTERACTED_WITH_BLOCK_CAPTURE_TAG.register((state, stack, player) -> {
+                return UnlockManager.getIncompleteTrackers(player, Tracker.class).stream().anyMatch(tracker -> {
+                    return tracker.test(state, stack, player);
+                });
+            });
+
+            // If this event is called, we have successfully interacted with block. Now update tracker
+            BackpackedEvents.INTERACTED_WITH_BLOCK.register((state, stack, tag, player) -> {
+                UnlockManager.getIncompleteTrackers(player, Tracker.class).forEach(tracker -> {
+                    if(tracker.test(state, stack, player)) {
+                        tracker.increment(player);
+                    }
+                });
+            });
+        }
+    }
+}

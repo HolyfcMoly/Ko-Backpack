@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:oak_slab",
+    "L": "minecraft:oak_log",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "LHL",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ko_backpacked:oak_backpack_shelf"
+  }
+}

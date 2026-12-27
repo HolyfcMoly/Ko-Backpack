@@ -1,0 +1,9 @@
+{
+    "model": {
+        "type": "minecraft:special",
+        "base": "ko_backpacked:item/backpack",
+        "model": {
+            "type": "ko_backpacked:backpack"
+        }
+    }
+}

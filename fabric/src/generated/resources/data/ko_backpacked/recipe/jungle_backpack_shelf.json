@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:jungle_slab",
+    "L": "minecraft:jungle_log",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "LHL",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ko_backpacked:jungle_backpack_shelf"
+  }
+}

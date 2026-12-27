@@ -1,0 +1,12 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:killed_x_of_x",
+        "challenge": {
+            "type": "ko_backpacked:kill_mob",
+            "mob": {
+                "minecraft:entity_type": "minecraft:wither_skeleton"
+            },
+            "count": 15
+        }
+    }
+}
