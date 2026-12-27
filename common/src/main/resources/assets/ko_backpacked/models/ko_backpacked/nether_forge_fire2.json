@@ -1,0 +1,34 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/nether_forge",
+  "particle": "ko_backpacked:backpack/nether_forge"
+ },
+ "components": [
+  {
+   "from": [
+    4.8,
+    0.48,
+    12
+   ],
+   "to": [
+    11.2,
+    4.48,
+    12.032
+   ],
+   "light_emission": 15,
+   "shade": false,
+   "faces": {
+    "south": {
+     "uv": [
+      11.125,
+      5.125,
+      13.125,
+      6.375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

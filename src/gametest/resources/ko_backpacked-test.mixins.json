@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.backpacked.test.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["HiddenTestWindowMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

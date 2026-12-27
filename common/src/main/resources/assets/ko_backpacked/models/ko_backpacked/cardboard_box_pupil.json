@@ -1,0 +1,77 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/cardboard_box",
+  "particle": "ko_backpacked:backpack/cardboard_box"
+ },
+ "components": [
+  {
+   "from": [
+    7.7025,
+    7.14,
+    11.91
+   ],
+   "to": [
+    8.2975,
+    8.415,
+    12.012
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      10.375,
+      5.125,
+      10.5,
+      5.5
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      10.75,
+      5.125,
+      10.875,
+      5.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.75,
+      5.125,
+      10.875,
+      5.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10.75,
+      5.125,
+      10.875,
+      5.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10.25,
+      6.25,
+      10.375,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10.625,
+      6.25,
+      10.75,
+      6.375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

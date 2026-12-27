@@ -1,0 +1,79 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/honey_jar",
+  "particle": "ko_backpacked:backpack/honey_jar"
+ },
+ "components": [
+  {
+   "from": [
+    11.9,
+    4.836,
+    8
+   ],
+   "to": [
+    15.02,
+    8.346,
+    8.468
+   ],
+   "light_emission": 15,
+   "shade": false,
+   "faces": {
+    "south": {
+     "uv": [
+      8.125,
+      2.875,
+      9.125,
+      4
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      9.375,
+      2.875,
+      10.375,
+      4
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      11,
+      2.875,
+      11.125,
+      4
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      11,
+      2.875,
+      11.125,
+      4
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      9.125,
+      5.25,
+      10.125,
+      5.375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10.375,
+      5.25,
+      11.375,
+      5.375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

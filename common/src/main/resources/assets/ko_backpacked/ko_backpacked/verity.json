@@ -1,0 +1,514 @@
+{
+    "shelf_offset": [
+        0,
+        0,
+        0
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                75,
+                -45,
+                0
+            ],
+            "translation": [
+                0.75,
+                6.75,
+                3.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -45,
+                0
+            ],
+            "translation": [
+                -0.5,
+                4.5,
+                0.5
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "translation": [
+                0,
+                4.75,
+                -2.5
+            ]
+        },
+        "gui": {
+            "rotation": [
+                30,
+                35,
+                0
+            ],
+            "translation": [
+                -2.68,
+                5.79,
+                0
+            ],
+            "scale": [
+                1.1,
+                1.1,
+                1.1
+            ]
+        },
+        "head": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                14.5,
+                2.5
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                3.5,
+                1
+            ]
+        },
+        "on_shelf": {
+            "translation": [
+                0,
+                1.25,
+                -4
+            ]
+        }
+    },
+    "renderer": {
+        "type": "ko_backpacked:advanced",
+        "functions": [
+            {
+                "type": "ko_backpacked:draw_model",
+                "model": "ko_backpacked:ko_backpacked/verity"
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:test_value",
+                    "first": {
+                        "type": "ko_backpacked:entity_data",
+                        "property": "recently_hurt"
+                    },
+                    "second": 1,
+                    "comparison": "greater_than_or_equal"
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:waveform",
+                                        "waveform": "sine",
+                                        "wavelength": 3,
+                                        "amplitude": 0.12,
+                                        "phase": 0
+                                    },
+                                    "second": 0.0531,
+                                    "op": "multiply"
+                                },
+                                "y": 0,
+                                "z": 0
+                            },
+                            {
+                                "type": "ko_backpacked:draw_model",
+                                "model": "ko_backpacked:ko_backpacked/verity_hurt"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:inverted",
+                    "condition": {
+                        "type": "ko_backpacked:test_value",
+                        "first": {
+                            "type": "ko_backpacked:entity_data",
+                            "property": "recently_hurt"
+                        },
+                        "second": 1,
+                        "comparison": "greater_than_or_equal"
+                    }
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:conditional",
+                        "condition": {
+                            "type": "ko_backpacked:test_value",
+                            "first": {
+                                "type": "ko_backpacked:entity_data",
+                                "property": "monster_nearby"
+                            },
+                            "second": 1,
+                            "comparison": "greater_than_or_equal"
+                        },
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:waveform",
+                                                "waveform": "sine",
+                                                "wavelength": 4,
+                                                "amplitude": 0.1,
+                                                "phase": 0
+                                            },
+                                            "second": 0.0531,
+                                            "op": "multiply"
+                                        },
+                                        "y": 0,
+                                        "z": 0
+                                    },
+                                    {
+                                        "type": "ko_backpacked:draw_model",
+                                        "model": "ko_backpacked:ko_backpacked/verity_scared"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "ko_backpacked:conditional",
+                        "condition": {
+                            "type": "ko_backpacked:inverted",
+                            "condition": {
+                                "type": "ko_backpacked:test_value",
+                                "first": {
+                                    "type": "ko_backpacked:entity_data",
+                                    "property": "monster_nearby"
+                                },
+                                "second": 1,
+                                "comparison": "greater_than_or_equal"
+                            }
+                        },
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:conditional",
+                                "condition": {
+                                    "type": "ko_backpacked:test_value",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:tick_count"
+                                        },
+                                        "second": 75,
+                                        "op": "positive_modulo"
+                                    },
+                                    "second": 4,
+                                    "comparison": "less_than"
+                                },
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:inverted",
+                                            "condition": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:test_value",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 400,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": 300,
+                                                    "comparison": "greater_than_or_equal"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:test_value",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 400,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": 340,
+                                                    "comparison": "less_than"
+                                                }
+                                            }
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_blink"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "ko_backpacked:conditional",
+                                "condition": {
+                                    "type": "ko_backpacked:inverted",
+                                    "condition": {
+                                        "type": "ko_backpacked:test_value",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:tick_count"
+                                            },
+                                            "second": 75,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 4,
+                                        "comparison": "less_than"
+                                    }
+                                },
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:test_value",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 400,
+                                                "op": "positive_modulo"
+                                            },
+                                            "second": 150,
+                                            "comparison": "less_than"
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_smile"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 400,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": 150,
+                                                "comparison": "greater_than_or_equal"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 400,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": 190,
+                                                "comparison": "less_than"
+                                            }
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_wink"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 400,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": 190,
+                                                "comparison": "greater_than_or_equal"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 400,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": 240,
+                                                "comparison": "less_than"
+                                            }
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_smile"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 400,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": 240,
+                                                "comparison": "greater_than_or_equal"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 400,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": 300,
+                                                "comparison": "less_than"
+                                            }
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_bored"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:test_value",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 400,
+                                                "op": "positive_modulo"
+                                            },
+                                            "second": 340,
+                                            "comparison": "greater_than_or_equal"
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_smile"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "ko_backpacked:conditional",
+                                "condition": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:test_value",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:tick_count"
+                                            },
+                                            "second": 400,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 300,
+                                        "comparison": "greater_than_or_equal"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:test_value",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:tick_count"
+                                            },
+                                            "second": 400,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 340,
+                                        "comparison": "less_than"
+                                    }
+                                },
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:push_matrix",
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:waveform",
+                                                        "waveform": "sine",
+                                                        "wavelength": 6,
+                                                        "amplitude": 0.15,
+                                                        "phase": 0
+                                                    },
+                                                    "second": 0.0531,
+                                                    "op": "multiply"
+                                                },
+                                                "z": 0
+                                            },
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/verity_laugh"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,77 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/nether_forge",
+  "particle": "ko_backpacked:backpack/nether_forge"
+ },
+ "components": [
+  {
+   "from": [
+    7.44,
+    -0.08,
+    7.44
+   ],
+   "to": [
+    8.56,
+    1.04,
+    8.56
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      13.25,
+      8.375,
+      13.625,
+      8.75
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      13.875,
+      8.375,
+      14.25,
+      8.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      13.875,
+      8.375,
+      14.25,
+      8.75
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      14.5,
+      8.375,
+      14.875,
+      8.75
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      15.125,
+      8.375,
+      15.5,
+      8.75
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      13.875,
+      8.375,
+      14.25,
+      8.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

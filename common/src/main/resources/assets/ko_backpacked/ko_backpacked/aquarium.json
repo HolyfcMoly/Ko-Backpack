@@ -1,0 +1,664 @@
+{
+    "shelf_offset": [
+        0,
+        0,
+        0
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                75,
+                -45,
+                0
+            ],
+            "translation": [
+                0.75,
+                6.75,
+                3.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -45,
+                0
+            ],
+            "translation": [
+                -0.5,
+                4.5,
+                0.5
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "translation": [
+                0,
+                4.75,
+                -2.5
+            ]
+        },
+        "gui": {
+            "rotation": [
+                30,
+                35,
+                0
+            ],
+            "translation": [
+                -1.25,
+                4.25,
+                0
+            ],
+            "scale": [
+                1.1,
+                1.1,
+                1.1
+            ]
+        },
+        "head": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                14.5,
+                2.5
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                3.5,
+                1
+            ]
+        },
+        "on_shelf": {
+            "translation": [
+                0,
+                1.25,
+                -4
+            ]
+        }
+    },
+    "renderer": {
+        "type": "ko_backpacked:advanced",
+        "functions": [
+            {
+                "type": "ko_backpacked:draw_model",
+                "model": "ko_backpacked:ko_backpacked/aquarium"
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 200,
+                                "amplitude": 1.75,
+                                "phase": 0
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 5.9,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 63,
+                                    "amplitude": 0.7,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "z": 0.2763
+                    },
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": -0.5,
+                                "z": 0
+                            },
+                            {
+                                "type": "ko_backpacked:scale_matrix",
+                                "x": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:waveform",
+                                                        "waveform": "sine",
+                                                        "wavelength": 200,
+                                                        "amplitude": 1,
+                                                        "phase": -314.1592653589793
+                                                    },
+                                                    "second": 9,
+                                                    "op": "multiply"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 200,
+                                                            "amplitude": 1,
+                                                            "phase": -314.1592653589793
+                                                        },
+                                                        "second": 9,
+                                                        "op": "multiply"
+                                                    },
+                                                    "second": -1,
+                                                    "op": "multiply"
+                                                },
+                                                "op": "max"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0.12,
+                                        "op": "max"
+                                    },
+                                    "second": 0.62,
+                                    "op": "multiply"
+                                },
+                                "y": 0.62,
+                                "z": 0.62
+                            },
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": 0.5,
+                                "z": 0
+                            },
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": -0.5,
+                                        "z": 0
+                                    },
+                                    {
+                                        "type": "ko_backpacked:rotate_matrix",
+                                        "z": {
+                                            "type": "ko_backpacked:waveform",
+                                            "waveform": "sine",
+                                            "wavelength": 63,
+                                            "amplitude": 5,
+                                            "phase": -98.96016858807849
+                                        }
+                                    },
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": 0.5,
+                                        "z": 0
+                                    },
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:test_value",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:waveform",
+                                                    "waveform": "sine",
+                                                    "wavelength": 200,
+                                                    "amplitude": 1,
+                                                    "phase": -314.1592653589793
+                                                },
+                                                "second": 9,
+                                                "op": "multiply"
+                                            },
+                                            "second": 0,
+                                            "comparison": "greater_than_or_equal"
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/aquarium_right"
+                                            },
+                                            {
+                                                "type": "ko_backpacked:push_matrix",
+                                                "functions": [
+                                                    {
+                                                        "type": "ko_backpacked:translate_matrix",
+                                                        "x": -0.0744,
+                                                        "y": -0.5,
+                                                        "z": 0
+                                                    },
+                                                    {
+                                                        "type": "ko_backpacked:rotate_matrix",
+                                                        "z": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 12,
+                                                            "amplitude": 11,
+                                                            "phase": 0
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "ko_backpacked:translate_matrix",
+                                                        "x": 0.0744,
+                                                        "y": 0.5,
+                                                        "z": 0
+                                                    },
+                                                    {
+                                                        "type": "ko_backpacked:draw_model",
+                                                        "model": "ko_backpacked:ko_backpacked/aquarium_right_tail"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "ko_backpacked:conditional",
+                                        "condition": {
+                                            "type": "ko_backpacked:inverted",
+                                            "condition": {
+                                                "type": "ko_backpacked:test_value",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:waveform",
+                                                        "waveform": "sine",
+                                                        "wavelength": 200,
+                                                        "amplitude": 1,
+                                                        "phase": -314.1592653589793
+                                                    },
+                                                    "second": 9,
+                                                    "op": "multiply"
+                                                },
+                                                "second": 0,
+                                                "comparison": "greater_than_or_equal"
+                                            }
+                                        },
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/aquarium_left"
+                                            },
+                                            {
+                                                "type": "ko_backpacked:push_matrix",
+                                                "functions": [
+                                                    {
+                                                        "type": "ko_backpacked:translate_matrix",
+                                                        "x": 0.0744,
+                                                        "y": -0.5,
+                                                        "z": 0
+                                                    },
+                                                    {
+                                                        "type": "ko_backpacked:rotate_matrix",
+                                                        "z": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 12,
+                                                            "amplitude": 11,
+                                                            "phase": 0
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "ko_backpacked:translate_matrix",
+                                                        "x": -0.0744,
+                                                        "y": 0.5,
+                                                        "z": 0
+                                                    },
+                                                    {
+                                                        "type": "ko_backpacked:draw_model",
+                                                        "model": "ko_backpacked:ko_backpacked/aquarium_left_tail"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": -3.4,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 17,
+                                    "amplitude": 0.25,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 2.2,
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:tick_count"
+                                            },
+                                            "second": 60,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 60,
+                                        "op": "divide"
+                                    },
+                                    "second": 6.8,
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "z": 0.2699
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/aquarium_bubble"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 2.9,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 20,
+                                    "amplitude": 0.25,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 2.2,
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 25,
+                                                "op": "add"
+                                            },
+                                            "second": 74,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 74,
+                                        "op": "divide"
+                                    },
+                                    "second": 6.8,
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "z": 0.2699
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/aquarium_bubble"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": -1.2,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 23,
+                                    "amplitude": 0.25,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 2.2,
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 40,
+                                                "op": "add"
+                                            },
+                                            "second": 52,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 52,
+                                        "op": "divide"
+                                    },
+                                    "second": 6.8,
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "z": 0.2699
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/aquarium_small"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 1.1,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 26,
+                                    "amplitude": 0.25,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 2.2,
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 8,
+                                                "op": "add"
+                                            },
+                                            "second": 66,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 66,
+                                        "op": "divide"
+                                    },
+                                    "second": 6.8,
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "z": 0.2699
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/aquarium_small"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.5,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 29,
+                                    "amplitude": 0.25,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 2.2,
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 50,
+                                                "op": "add"
+                                            },
+                                            "second": 58,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": 58,
+                                        "op": "divide"
+                                    },
+                                    "second": 6.8,
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0531,
+                            "op": "multiply"
+                        },
+                        "z": 0.2699
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/aquarium_small"
+                    }
+                ]
+            }
+        ]
+    }
+}

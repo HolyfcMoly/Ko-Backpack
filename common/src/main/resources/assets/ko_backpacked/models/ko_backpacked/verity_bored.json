@@ -1,0 +1,55 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/verity",
+  "particle": "ko_backpacked:backpack/verity"
+ },
+ "components": [
+  {
+   "from": [
+    4.6,
+    0.85,
+    15.65
+   ],
+   "to": [
+    11.4,
+    7.65,
+    15.6755
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4.625,
+      5.125,
+      6.625,
+      7.125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    5.45,
+    1.7,
+    16.5
+   ],
+   "to": [
+    10.55,
+    6.8,
+    16.5255
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      1.875,
+      13.125,
+      3.375,
+      14.625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

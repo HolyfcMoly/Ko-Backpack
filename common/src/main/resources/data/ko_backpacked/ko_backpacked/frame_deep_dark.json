@@ -1,0 +1,9 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:incomplete_complete",
+        "challenge": {
+            "type": "ko_backpacked:explore_biome",
+            "biome": "minecraft:deep_dark"
+        }
+    }
+}

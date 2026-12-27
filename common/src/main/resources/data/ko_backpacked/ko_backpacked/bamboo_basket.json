@@ -1,0 +1,15 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:incomplete_complete",
+        "challenge": {
+            "type": "ko_backpacked:feed_animal",
+            "animal": {
+                "minecraft:entity_type": "minecraft:panda",
+                "location": {
+                    "biomes": "minecraft:bamboo_jungle"
+                }
+            },
+            "count": 1
+        }
+    }
+}

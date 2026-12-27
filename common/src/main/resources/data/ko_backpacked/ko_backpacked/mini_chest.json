@@ -1,0 +1,15 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:incomplete_complete",
+        "challenge": {
+            "type": "ko_backpacked:interact_with_block",
+            "block": {
+                "blocks": [
+                    "minecraft:chest"
+                ],
+                "nbt": "{\"LootTable\":\"minecraft:chests/buried_treasure\"}"
+            },
+            "count": 1
+        }
+    }
+}

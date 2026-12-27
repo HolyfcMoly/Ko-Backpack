@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:ingots/copper",
+    "H": "minecraft:hopper",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "PCP",
+    "CHC",
+    "PCP"
+  ],
+  "result": {
+    "id": "ko_backpacked:backpack_dock"
+  }
+}

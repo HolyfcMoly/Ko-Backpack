@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:acacia_slab",
+    "L": "minecraft:acacia_log",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "LHL",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ko_backpacked:acacia_backpack_shelf"
+  }
+}

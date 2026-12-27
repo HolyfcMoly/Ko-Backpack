@@ -1,0 +1,303 @@
+{
+    "shelf_offset": [
+        0,
+        0,
+        0
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                75,
+                -45,
+                0
+            ],
+            "translation": [
+                0.75,
+                6.75,
+                3.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -45,
+                0
+            ],
+            "translation": [
+                -0.5,
+                4.5,
+                0.5
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "translation": [
+                0,
+                4.75,
+                -2.5
+            ]
+        },
+        "gui": {
+            "rotation": [
+                30,
+                35,
+                0
+            ],
+            "translation": [
+                -1.25,
+                4.25,
+                0
+            ],
+            "scale": [
+                1.1,
+                1.1,
+                1.1
+            ]
+        },
+        "head": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                14.5,
+                2.5
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                3.5,
+                1
+            ]
+        },
+        "on_shelf": {
+            "translation": [
+                0,
+                1.25,
+                -4
+            ]
+        }
+    },
+    "renderer": {
+        "type": "ko_backpacked:advanced",
+        "functions": [
+            {
+                "type": "ko_backpacked:draw_model",
+                "model": "ko_backpacked:ko_backpacked/cogwheel"
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:inverted",
+                    "condition": {
+                        "type": "ko_backpacked:test_value",
+                        "first": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:tick_count"
+                            },
+                            "second": 90,
+                            "op": "positive_modulo"
+                        },
+                        "second": 4,
+                        "comparison": "less_than"
+                    }
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": -1.65,
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 120,
+                                                            "amplitude": 1.6,
+                                                            "phase": 0
+                                                        },
+                                                        "second": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 44.4,
+                                                            "amplitude": 0.9,
+                                                            "phase": 0
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 1,
+                                                    "op": "min"
+                                                },
+                                                "second": -1,
+                                                "op": "max"
+                                            },
+                                            "second": 0.55,
+                                            "op": "multiply"
+                                        },
+                                        "op": "add"
+                                    },
+                                    "second": 0.0531,
+                                    "op": "multiply"
+                                },
+                                "y": 0,
+                                "z": 0
+                            },
+                            {
+                                "type": "ko_backpacked:draw_model",
+                                "model": "ko_backpacked:ko_backpacked/cogwheel_eye"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:inverted",
+                    "condition": {
+                        "type": "ko_backpacked:test_value",
+                        "first": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:tick_count"
+                            },
+                            "second": 90,
+                            "op": "positive_modulo"
+                        },
+                        "second": 4,
+                        "comparison": "less_than"
+                    }
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": 1.65,
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 120,
+                                                            "amplitude": 1.6,
+                                                            "phase": 0
+                                                        },
+                                                        "second": {
+                                                            "type": "ko_backpacked:waveform",
+                                                            "waveform": "sine",
+                                                            "wavelength": 44.4,
+                                                            "amplitude": 0.9,
+                                                            "phase": 0
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 1,
+                                                    "op": "min"
+                                                },
+                                                "second": -1,
+                                                "op": "max"
+                                            },
+                                            "second": 0.55,
+                                            "op": "multiply"
+                                        },
+                                        "op": "add"
+                                    },
+                                    "second": 0.0531,
+                                    "op": "multiply"
+                                },
+                                "y": 0,
+                                "z": 0
+                            },
+                            {
+                                "type": "ko_backpacked:draw_model",
+                                "model": "ko_backpacked:ko_backpacked/cogwheel_eye"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": -0.2503,
+                        "z": 0.2603
+                    },
+                    {
+                        "type": "ko_backpacked:rotate_matrix",
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:tick_count"
+                                },
+                                "second": 4,
+                                "op": "multiply"
+                            },
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:entity_data",
+                                    "property": "walk_position"
+                                },
+                                "second": 16,
+                                "op": "multiply"
+                            },
+                            "op": "add"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": 0.2503,
+                        "z": -0.2603
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/cogwheel_wheel"
+                    }
+                ]
+            }
+        ]
+    }
+}

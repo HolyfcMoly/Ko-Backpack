@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "ko_backpacked_test",
+  "version": "1.0.0",
+  "name": "Backpacked Game Tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.backpacked.test.BackpackGameTest",
+      "com.backpacked.test.GameplayGameTest",
+      "com.backpacked.test.PlayGameTest"
+    ],
+    "jei_mod_plugin": [
+      "com.backpacked.test.JeiTestPlugin"
+    ]
+  },
+  "mixins": ["ko_backpacked-test.mixins.json"],
+  "depends": {
+    "ko_backpacked": "*"
+  }
+}
