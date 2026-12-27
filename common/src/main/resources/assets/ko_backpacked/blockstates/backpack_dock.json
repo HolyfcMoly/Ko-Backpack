@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "ko_backpacked:block/backpack_dock"
+        },
+        "facing=east": {
+            "model": "ko_backpacked:block/backpack_dock",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "ko_backpacked:block/backpack_dock",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "ko_backpacked:block/backpack_dock",
+            "y": 270
+        }
+    }
+}

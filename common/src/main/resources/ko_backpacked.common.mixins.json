@@ -1,0 +1,47 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.backpacked.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "common.AbstractArrowMixin",
+        "common.BlockItemInvoker",
+        "common.BlockItemMixin",
+        "common.BredAnimalsTriggerMixin",
+        "common.BushBlockMixin",
+        "common.CreativeModeTabMixin",
+        "common.CropBlockMixin",
+        "common.EntityMixin",
+        "common.ExperienceOrbMixin",
+        "common.HopperBlockEntityMixin",
+        "common.IntegerPropertyMixin",
+        "common.ItemEntityMixin",
+        "common.LevelMixin",
+        "common.LivingEntityMixin",
+        "common.MerchantResultSlotMixin",
+        "common.MobMixin",
+        "common.PackDetectorMixin",
+        "common.PackMixin",
+        "common.PlayerInteractTriggerMixin",
+        "common.PlayerInventoryMixin",
+        "common.PlayerMixin",
+        "common.ResultSlotMixin",
+        "common.ServerLevelMixin",
+        "common.ServerPlayerGameModeMixin",
+        "common.ServerPlayerMixin"
+    ],
+    "client": [
+        "client.AbstractSelectionListMixin",
+        "client.BitmapProviderDefinitionMixin",
+        "client.EditBoxMixin",
+        "client.GuiGraphicsExtractorMixin",
+        "client.GuiMixin",
+        "client.MinecraftMixin",
+        "client.SpecialModelWrapperMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1,
+        "maxShiftBy": 1
+  }
+}
+  

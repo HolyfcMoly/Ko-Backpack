@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:crimson_slab",
+    "L": "minecraft:crimson_stem",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "LHL",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ko_backpacked:crimson_backpack_shelf"
+  }
+}

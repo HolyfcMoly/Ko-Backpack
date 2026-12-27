@@ -1,0 +1,29 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.client.renderer.backpack.advanced.value;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.backpacked.client.renderer.backpack.BackpackRenderContext;
+import com.backpacked.util.Utils;
+
+public record ConstantValue(double value) implements Value
+{
+    public static final Type TYPE = new Type(
+        Utils.id("constant"),
+        RecordCodecBuilder.<ConstantValue>mapCodec(builder -> builder.group(
+            Codec.DOUBLE.fieldOf("value").forGetter(o -> o.value)
+        ).apply(builder, ConstantValue::new))
+    );
+
+    @Override
+    public Type type()
+    {
+        return TYPE;
+    }
+
+    @Override
+    public double get(BackpackRenderContext context)
+    {
+        return this.value;
+    }
+}

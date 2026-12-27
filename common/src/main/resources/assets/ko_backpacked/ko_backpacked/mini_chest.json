@@ -1,0 +1,669 @@
+{
+    "shelf_offset": [
+        0,
+        0,
+        0
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                75,
+                -45,
+                0
+            ],
+            "translation": [
+                0.75,
+                6.75,
+                3.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -45,
+                0
+            ],
+            "translation": [
+                -0.5,
+                4.5,
+                0.5
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "translation": [
+                0,
+                4.75,
+                -2.5
+            ]
+        },
+        "gui": {
+            "rotation": [
+                30,
+                35,
+                0
+            ],
+            "translation": [
+                -1.25,
+                4.25,
+                0
+            ],
+            "scale": [
+                1.1,
+                1.1,
+                1.1
+            ]
+        },
+        "head": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                14.5,
+                2.5
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                3.5,
+                1
+            ]
+        },
+        "on_shelf": {
+            "translation": [
+                0,
+                1.25,
+                -4
+            ]
+        }
+    },
+    "renderer": {
+        "type": "ko_backpacked:advanced",
+        "functions": [
+            {
+                "type": "ko_backpacked:draw_model",
+                "model": "ko_backpacked:ko_backpacked/mini_chest"
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:test_value",
+                    "first": {
+                        "type": "ko_backpacked:and",
+                        "first": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:tick_count"
+                                            },
+                                            "second": 120,
+                                            "op": "positive_modulo"
+                                        },
+                                        "second": -38,
+                                        "op": "add"
+                                    },
+                                    "second": 8,
+                                    "op": "divide"
+                                },
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": 90,
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 120,
+                                                "op": "positive_modulo"
+                                            },
+                                            "second": -1,
+                                            "op": "multiply"
+                                        },
+                                        "op": "add"
+                                    },
+                                    "second": 8,
+                                    "op": "divide"
+                                },
+                                "op": "min"
+                            },
+                            "second": 1,
+                            "op": "min"
+                        },
+                        "second": 0,
+                        "op": "max"
+                    },
+                    "second": 0.02,
+                    "comparison": "greater_than_or_equal"
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:waveform",
+                                            "waveform": "sine",
+                                            "wavelength": 26,
+                                            "amplitude": 0.7,
+                                            "phase": 0
+                                        },
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 120,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -38,
+                                                            "op": "add"
+                                                        },
+                                                        "second": 8,
+                                                        "op": "divide"
+                                                    },
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": 90,
+                                                            "second": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 120,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -1,
+                                                                "op": "multiply"
+                                                            },
+                                                            "op": "add"
+                                                        },
+                                                        "second": 8,
+                                                        "op": "divide"
+                                                    },
+                                                    "op": "min"
+                                                },
+                                                "second": 1,
+                                                "op": "min"
+                                            },
+                                            "second": 0,
+                                            "op": "max"
+                                        },
+                                        "op": "multiply"
+                                    },
+                                    "second": 0.0531,
+                                    "op": "multiply"
+                                },
+                                "y": 0,
+                                "z": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": -3.7,
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 120,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -38,
+                                                                "op": "add"
+                                                            },
+                                                            "second": 8,
+                                                            "op": "divide"
+                                                        },
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": 90,
+                                                                "second": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:and",
+                                                                        "first": {
+                                                                            "type": "ko_backpacked:tick_count"
+                                                                        },
+                                                                        "second": 120,
+                                                                        "op": "positive_modulo"
+                                                                    },
+                                                                    "second": -1,
+                                                                    "op": "multiply"
+                                                                },
+                                                                "op": "add"
+                                                            },
+                                                            "second": 8,
+                                                            "op": "divide"
+                                                        },
+                                                        "op": "min"
+                                                    },
+                                                    "second": 1,
+                                                    "op": "min"
+                                                },
+                                                "second": 0,
+                                                "op": "max"
+                                            },
+                                            "second": 3.7,
+                                            "op": "multiply"
+                                        },
+                                        "op": "add"
+                                    },
+                                    "second": 0.0531,
+                                    "op": "multiply"
+                                }
+                            },
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": -0.2291,
+                                        "z": 0.2656
+                                    },
+                                    {
+                                        "type": "ko_backpacked:rotate_matrix",
+                                        "x": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:waveform",
+                                                "waveform": "sine",
+                                                "wavelength": 13,
+                                                "amplitude": 5,
+                                                "phase": 0
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 120,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -38,
+                                                                "op": "add"
+                                                            },
+                                                            "second": 8,
+                                                            "op": "divide"
+                                                        },
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": 90,
+                                                                "second": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:and",
+                                                                        "first": {
+                                                                            "type": "ko_backpacked:tick_count"
+                                                                        },
+                                                                        "second": 120,
+                                                                        "op": "positive_modulo"
+                                                                    },
+                                                                    "second": -1,
+                                                                    "op": "multiply"
+                                                                },
+                                                                "op": "add"
+                                                            },
+                                                            "second": 8,
+                                                            "op": "divide"
+                                                        },
+                                                        "op": "min"
+                                                    },
+                                                    "second": 1,
+                                                    "op": "min"
+                                                },
+                                                "second": 0,
+                                                "op": "max"
+                                            },
+                                            "op": "multiply"
+                                        }
+                                    },
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": 0.2291,
+                                        "z": -0.2656
+                                    },
+                                    {
+                                        "type": "ko_backpacked:draw_model",
+                                        "model": "ko_backpacked:ko_backpacked/mini_chest_tongue"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": -0.1334,
+                        "z": -0.0106
+                    },
+                    {
+                        "type": "ko_backpacked:rotate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 120,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": -30,
+                                                "op": "add"
+                                            },
+                                            "second": 7,
+                                            "op": "divide"
+                                        },
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": 96,
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 120,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": -1,
+                                                    "op": "multiply"
+                                                },
+                                                "op": "add"
+                                            },
+                                            "second": 7,
+                                            "op": "divide"
+                                        },
+                                        "op": "min"
+                                    },
+                                    "second": 1,
+                                    "op": "min"
+                                },
+                                "second": 0,
+                                "op": "max"
+                            },
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": -22,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 12,
+                                    "amplitude": 3,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "op": "multiply"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": 0.1334,
+                        "z": 0.0106
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/mini_chest_lid"
+                    },
+                    {
+                        "type": "ko_backpacked:conditional",
+                        "condition": {
+                            "type": "ko_backpacked:inverted",
+                            "condition": {
+                                "type": "ko_backpacked:test_value",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:tick_count"
+                                    },
+                                    "second": 85,
+                                    "op": "positive_modulo"
+                                },
+                                "second": 4,
+                                "comparison": "less_than"
+                            }
+                        },
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": -3,
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:waveform",
+                                                                    "waveform": "sine",
+                                                                    "wavelength": 100,
+                                                                    "amplitude": 1.6,
+                                                                    "phase": 0
+                                                                },
+                                                                "second": {
+                                                                    "type": "ko_backpacked:waveform",
+                                                                    "waveform": "sine",
+                                                                    "wavelength": 37,
+                                                                    "amplitude": 0.9,
+                                                                    "phase": 0
+                                                                },
+                                                                "op": "add"
+                                                            },
+                                                            "second": 1,
+                                                            "op": "min"
+                                                        },
+                                                        "second": -1,
+                                                        "op": "max"
+                                                    },
+                                                    "second": 0.5,
+                                                    "op": "multiply"
+                                                },
+                                                "op": "add"
+                                            },
+                                            "second": 0.0531,
+                                            "op": "multiply"
+                                        },
+                                        "y": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:waveform",
+                                                    "waveform": "sine",
+                                                    "wavelength": 61,
+                                                    "amplitude": 0.3,
+                                                    "phase": 0
+                                                },
+                                                "second": 1,
+                                                "op": "multiply"
+                                            },
+                                            "second": 0.0531,
+                                            "op": "multiply"
+                                        },
+                                        "z": 0
+                                    },
+                                    {
+                                        "type": "ko_backpacked:draw_model",
+                                        "model": "ko_backpacked:ko_backpacked/mini_chest_pupil"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": 3,
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:waveform",
+                                                                    "waveform": "sine",
+                                                                    "wavelength": 100,
+                                                                    "amplitude": 1.6,
+                                                                    "phase": 0
+                                                                },
+                                                                "second": {
+                                                                    "type": "ko_backpacked:waveform",
+                                                                    "waveform": "sine",
+                                                                    "wavelength": 37,
+                                                                    "amplitude": 0.9,
+                                                                    "phase": 0
+                                                                },
+                                                                "op": "add"
+                                                            },
+                                                            "second": 1,
+                                                            "op": "min"
+                                                        },
+                                                        "second": -1,
+                                                        "op": "max"
+                                                    },
+                                                    "second": 0.5,
+                                                    "op": "multiply"
+                                                },
+                                                "op": "add"
+                                            },
+                                            "second": 0.0531,
+                                            "op": "multiply"
+                                        },
+                                        "y": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:waveform",
+                                                    "waveform": "sine",
+                                                    "wavelength": 61,
+                                                    "amplitude": 0.3,
+                                                    "phase": 0
+                                                },
+                                                "second": 1,
+                                                "op": "multiply"
+                                            },
+                                            "second": 0.0531,
+                                            "op": "multiply"
+                                        },
+                                        "z": 0
+                                    },
+                                    {
+                                        "type": "ko_backpacked:draw_model",
+                                        "model": "ko_backpacked:ko_backpacked/mini_chest_pupil"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

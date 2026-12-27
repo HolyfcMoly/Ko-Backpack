@@ -1,0 +1,77 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/wandering_bag",
+  "particle": "ko_backpacked:backpack/wandering_bag"
+ },
+ "components": [
+  {
+   "from": [
+    6.72,
+    6.88,
+    12.96
+   ],
+   "to": [
+    9.28,
+    7.84,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      11,
+      7,
+      11.75,
+      7.25
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      12,
+      7,
+      12.75,
+      7.25
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      3.375,
+      7.75,
+      3.75,
+      8
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      4,
+      7.75,
+      4.375,
+      8
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      4,
+      7,
+      4.75,
+      7.375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      5,
+      7,
+      5.75,
+      7.375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:mined_x_of_x",
+        "challenge": {
+            "type": "ko_backpacked:mine_block",
+            "mined_block": {
+                "block": {
+                    "blocks": "minecraft:snow_block"
+                }
+            },
+            "count": 100
+        }
+    }
+}

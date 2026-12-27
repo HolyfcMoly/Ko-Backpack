@@ -1,0 +1,53 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.client.gui.particle;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Simple manager class to handle rendering particles on a screen. To implement this onto a screen,
+ * create a new instance of this class as a member in a screen. Next, invoke {@link #tickParticles()}
+ * somewhere in {@link Screen#tick()} or {@link AbstractContainerScreen#containerTick()} if a
+ * container screen. To render the particles, invoke {@link #extract(GuiGraphicsExtractor)} in
+ * {@link Screen#extractRenderState(GuiGraphicsExtractor, int, int, float)}, and ideally this should be invoked after
+ * everything is drawn on the screen but before rendering tooltips.
+ */
+public final class ScreenParticles
+{
+    private final List<Particle2D> particles = new ArrayList<>();
+
+    /**
+     * Adds a new particle to display on the screen.
+     *
+     * @param particle a Particle2D instance
+     */
+    public void addParticle(Particle2D particle)
+    {
+        this.particles.add(particle);
+    }
+
+    /**
+     * Ticks the particles on the screen, updating their position, rotation, etc. This method also
+     * handles removing particles once they reach the end of their life.
+     */
+    public void tickParticles()
+    {
+        this.particles.removeIf(Particle2D::tick);
+    }
+
+    /**
+     * Renders all particles onto the screen
+     *
+     * @param extractor a GuiGraphics instance
+     */
+    public void extract(GuiGraphicsExtractor extractor)
+    {
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        this.particles.forEach(screenParticle -> screenParticle.render(extractor, partialTick));
+    }
+}

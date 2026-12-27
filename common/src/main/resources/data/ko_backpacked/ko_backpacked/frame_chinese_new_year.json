@@ -1,0 +1,12 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:craft_x_of_x",
+        "challenge": {
+            "type": "ko_backpacked:craft_item",
+            "crafted_item": {
+                "items": ["minecraft:firework_rocket"]
+            },
+            "count": 30
+        }
+    }
+}

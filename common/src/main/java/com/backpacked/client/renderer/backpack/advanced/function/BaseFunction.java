@@ -1,0 +1,33 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.client.renderer.backpack.advanced.function;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.backpacked.client.renderer.backpack.BackpackRenderContext;
+import net.minecraft.resources.Identifier;
+
+public interface BaseFunction
+{
+    Codec<BaseFunction> CODEC = Type.CODEC.dispatch(BaseFunction::type, Type::codec);
+
+    Type type();
+
+    void apply(BackpackRenderContext context);
+
+    record Type(Identifier id, MapCodec<? extends BaseFunction> codec)
+    {
+        public static final Codec<Type> CODEC = Identifier.CODEC.flatXmap(id -> {
+            Type serializer = FunctionTypes.getAll().get(id);
+            if(serializer != null) {
+                return DataResult.success(serializer);
+            }
+            return DataResult.error(() -> "Unregistered function: " + id);
+        }, function -> {
+            if(FunctionTypes.getAll().containsKey(function.id)) {
+                return DataResult.success(function.id);
+            }
+            return DataResult.error(() -> "Unregistered function: " + function.id);
+        });
+    }
+}

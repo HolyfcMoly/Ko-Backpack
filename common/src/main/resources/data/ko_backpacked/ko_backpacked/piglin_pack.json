@@ -1,0 +1,17 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:traded_x_of_x",
+        "challenge": {
+            "type": "ko_backpacked:interact_with_entity",
+            "entity": {
+                "minecraft:entity_type": "minecraft:piglin"
+            },
+            "item": {
+                "items": [
+                    "minecraft:gold_ingot"
+                ]
+            },
+            "count": 5
+        }
+    }
+}

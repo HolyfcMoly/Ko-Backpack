@@ -1,0 +1,10 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:percentage",
+        "challenge": {
+            "type": "ko_backpacked:travel_distance",
+            "movement": "swim",
+            "total_distance": 200000
+        }
+    }
+}

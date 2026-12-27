@@ -1,0 +1,79 @@
+{
+ "fabric:type": "ko_backpacked:open_model",
+ "textures": {
+  "t": "ko_backpacked:backpack/cogwheel",
+  "particle": "ko_backpacked:backpack/cogwheel"
+ },
+ "components": [
+  {
+   "from": [
+    7.575,
+    9.3925,
+    11.0175
+   ],
+   "to": [
+    8.425,
+    10.1575,
+    11.1875
+   ],
+   "light_emission": 15,
+   "shade_direction_override": "up",
+   "faces": {
+    "south": {
+     "uv": [
+      4.75,
+      9,
+      5,
+      9.25
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      5.25,
+      9,
+      5.5,
+      9.25
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      7.75,
+      9,
+      7.875,
+      9.25
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      7.75,
+      9,
+      7.875,
+      9.25
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      8.125,
+      9,
+      8.375,
+      9.125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8.625,
+      9,
+      8.875,
+      9.125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

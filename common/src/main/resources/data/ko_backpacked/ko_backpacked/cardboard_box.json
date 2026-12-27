@@ -1,0 +1,19 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:cut_x_of_x",
+        "challenge": {
+            "type": "ko_backpacked:mine_block",
+            "mined_block": {
+                "block": {
+                    "blocks": "#minecraft:logs"
+                }
+            },
+            "count": 100
+        }
+    }
+}
+
+
+
+
+

@@ -1,0 +1,1226 @@
+{
+    "shelf_offset": [
+        0,
+        0,
+        0
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                75,
+                -45,
+                0
+            ],
+            "translation": [
+                0.75,
+                6.75,
+                3.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -45,
+                0
+            ],
+            "translation": [
+                -0.5,
+                4.5,
+                0.5
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "translation": [
+                0,
+                4.75,
+                -2.5
+            ]
+        },
+        "gui": {
+            "rotation": [
+                30,
+                35,
+                0
+            ],
+            "translation": [
+                -1.25,
+                4.25,
+                0
+            ],
+            "scale": [
+                1.1,
+                1.1,
+                1.1
+            ]
+        },
+        "head": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                14.5,
+                2.5
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                3.5,
+                1
+            ]
+        },
+        "on_shelf": {
+            "translation": [
+                0,
+                1.25,
+                -4
+            ]
+        }
+    },
+    "renderer": {
+        "type": "ko_backpacked:advanced",
+        "functions": [
+            {
+                "type": "ko_backpacked:draw_model",
+                "model": "ko_backpacked:ko_backpacked/sculk_heart"
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:test_value",
+                    "first": {
+                        "type": "ko_backpacked:and",
+                        "first": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 70,
+                                                "op": "positive_modulo"
+                                            },
+                                            "second": 0,
+                                            "op": "add"
+                                        },
+                                        "second": 5,
+                                        "op": "divide"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": 14,
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 70,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": -1,
+                                                "op": "multiply"
+                                            },
+                                            "op": "add"
+                                        },
+                                        "second": 5,
+                                        "op": "divide"
+                                    },
+                                    "op": "min"
+                                },
+                                "second": 1,
+                                "op": "min"
+                            },
+                            "second": 0,
+                            "op": "max"
+                        },
+                        "second": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:tick_count"
+                                                },
+                                                "second": 70,
+                                                "op": "positive_modulo"
+                                            },
+                                            "second": -18,
+                                            "op": "add"
+                                        },
+                                        "second": 6,
+                                        "op": "divide"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": 34,
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:tick_count"
+                                                    },
+                                                    "second": 70,
+                                                    "op": "positive_modulo"
+                                                },
+                                                "second": -1,
+                                                "op": "multiply"
+                                            },
+                                            "op": "add"
+                                        },
+                                        "second": 6,
+                                        "op": "divide"
+                                    },
+                                    "op": "min"
+                                },
+                                "second": 1,
+                                "op": "min"
+                            },
+                            "second": 0,
+                            "op": "max"
+                        },
+                        "op": "max"
+                    },
+                    "second": 0.15,
+                    "comparison": "greater_than_or_equal"
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/sculk_heart_light"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": -0.275,
+                        "z": 0.23
+                    },
+                    {
+                        "type": "ko_backpacked:scale_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": 1,
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": 0,
+                                                        "op": "add"
+                                                    },
+                                                    "second": 5,
+                                                    "op": "divide"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": 14,
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -1,
+                                                            "op": "multiply"
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 5,
+                                                    "op": "divide"
+                                                },
+                                                "op": "min"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0,
+                                        "op": "max"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -18,
+                                                        "op": "add"
+                                                    },
+                                                    "second": 6,
+                                                    "op": "divide"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": 34,
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -1,
+                                                            "op": "multiply"
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 6,
+                                                    "op": "divide"
+                                                },
+                                                "op": "min"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0,
+                                        "op": "max"
+                                    },
+                                    "op": "max"
+                                },
+                                "second": 0.22,
+                                "op": "multiply"
+                            },
+                            "op": "add"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": 1,
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": 0,
+                                                        "op": "add"
+                                                    },
+                                                    "second": 5,
+                                                    "op": "divide"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": 14,
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -1,
+                                                            "op": "multiply"
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 5,
+                                                    "op": "divide"
+                                                },
+                                                "op": "min"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0,
+                                        "op": "max"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -18,
+                                                        "op": "add"
+                                                    },
+                                                    "second": 6,
+                                                    "op": "divide"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": 34,
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -1,
+                                                            "op": "multiply"
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 6,
+                                                    "op": "divide"
+                                                },
+                                                "op": "min"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0,
+                                        "op": "max"
+                                    },
+                                    "op": "max"
+                                },
+                                "second": 0.22,
+                                "op": "multiply"
+                            },
+                            "op": "add"
+                        },
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": 1,
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": 0,
+                                                        "op": "add"
+                                                    },
+                                                    "second": 5,
+                                                    "op": "divide"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": 14,
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -1,
+                                                            "op": "multiply"
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 5,
+                                                    "op": "divide"
+                                                },
+                                                "op": "min"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0,
+                                        "op": "max"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -18,
+                                                        "op": "add"
+                                                    },
+                                                    "second": 6,
+                                                    "op": "divide"
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": 34,
+                                                        "second": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -1,
+                                                            "op": "multiply"
+                                                        },
+                                                        "op": "add"
+                                                    },
+                                                    "second": 6,
+                                                    "op": "divide"
+                                                },
+                                                "op": "min"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": 0,
+                                        "op": "max"
+                                    },
+                                    "op": "max"
+                                },
+                                "second": 0.22,
+                                "op": "multiply"
+                            },
+                            "op": "add"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": 0.275,
+                        "z": -0.23
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/sculk_heart_heart"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": -0.24,
+                        "y": 0.06,
+                        "z": 0.08
+                    },
+                    {
+                        "type": "ko_backpacked:rotate_matrix",
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": 1,
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 46,
+                                    "amplitude": 8,
+                                    "phase": 0
+                                },
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": 0,
+                                                            "op": "add"
+                                                        },
+                                                        "second": 5,
+                                                        "op": "divide"
+                                                    },
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": 14,
+                                                            "second": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 70,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -1,
+                                                                "op": "multiply"
+                                                            },
+                                                            "op": "add"
+                                                        },
+                                                        "second": 5,
+                                                        "op": "divide"
+                                                    },
+                                                    "op": "min"
+                                                },
+                                                "second": 1,
+                                                "op": "min"
+                                            },
+                                            "second": 0,
+                                            "op": "max"
+                                        },
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -18,
+                                                            "op": "add"
+                                                        },
+                                                        "second": 6,
+                                                        "op": "divide"
+                                                    },
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": 34,
+                                                            "second": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 70,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -1,
+                                                                "op": "multiply"
+                                                            },
+                                                            "op": "add"
+                                                        },
+                                                        "second": 6,
+                                                        "op": "divide"
+                                                    },
+                                                    "op": "min"
+                                                },
+                                                "second": 1,
+                                                "op": "min"
+                                            },
+                                            "second": 0,
+                                            "op": "max"
+                                        },
+                                        "op": "max"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:waveform",
+                                        "waveform": "sine",
+                                        "wavelength": 5,
+                                        "amplitude": 6,
+                                        "phase": 0
+                                    },
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "op": "multiply"
+                        },
+                        "x": {
+                            "type": "ko_backpacked:waveform",
+                            "waveform": "sine",
+                            "wavelength": 61,
+                            "amplitude": 6,
+                            "phase": 0
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0.24,
+                        "y": -0.06,
+                        "z": -0.08
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/sculk_heart_left"
+                    },
+                    {
+                        "type": "ko_backpacked:conditional",
+                        "condition": {
+                            "type": "ko_backpacked:test_value",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 70,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": 0,
+                                                    "op": "add"
+                                                },
+                                                "second": 5,
+                                                "op": "divide"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": 14,
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -1,
+                                                        "op": "multiply"
+                                                    },
+                                                    "op": "add"
+                                                },
+                                                "second": 5,
+                                                "op": "divide"
+                                            },
+                                            "op": "min"
+                                        },
+                                        "second": 1,
+                                        "op": "min"
+                                    },
+                                    "second": 0,
+                                    "op": "max"
+                                },
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 70,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": -18,
+                                                    "op": "add"
+                                                },
+                                                "second": 6,
+                                                "op": "divide"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": 34,
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -1,
+                                                        "op": "multiply"
+                                                    },
+                                                    "op": "add"
+                                                },
+                                                "second": 6,
+                                                "op": "divide"
+                                            },
+                                            "op": "min"
+                                        },
+                                        "second": 1,
+                                        "op": "min"
+                                    },
+                                    "second": 0,
+                                    "op": "max"
+                                },
+                                "op": "max"
+                            },
+                            "second": 0.15,
+                            "comparison": "greater_than_or_equal"
+                        },
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:draw_model",
+                                "model": "ko_backpacked:ko_backpacked/sculk_heart_tips"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0.24,
+                        "y": 0.06,
+                        "z": 0.08
+                    },
+                    {
+                        "type": "ko_backpacked:rotate_matrix",
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": -1,
+                            "second": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 46,
+                                    "amplitude": 8,
+                                    "phase": 0
+                                },
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": 0,
+                                                            "op": "add"
+                                                        },
+                                                        "second": 5,
+                                                        "op": "divide"
+                                                    },
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": 14,
+                                                            "second": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 70,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -1,
+                                                                "op": "multiply"
+                                                            },
+                                                            "op": "add"
+                                                        },
+                                                        "second": 5,
+                                                        "op": "divide"
+                                                    },
+                                                    "op": "min"
+                                                },
+                                                "second": 1,
+                                                "op": "min"
+                                            },
+                                            "second": 0,
+                                            "op": "max"
+                                        },
+                                        "second": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:tick_count"
+                                                                },
+                                                                "second": 70,
+                                                                "op": "positive_modulo"
+                                                            },
+                                                            "second": -18,
+                                                            "op": "add"
+                                                        },
+                                                        "second": 6,
+                                                        "op": "divide"
+                                                    },
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": 34,
+                                                            "second": {
+                                                                "type": "ko_backpacked:and",
+                                                                "first": {
+                                                                    "type": "ko_backpacked:and",
+                                                                    "first": {
+                                                                        "type": "ko_backpacked:tick_count"
+                                                                    },
+                                                                    "second": 70,
+                                                                    "op": "positive_modulo"
+                                                                },
+                                                                "second": -1,
+                                                                "op": "multiply"
+                                                            },
+                                                            "op": "add"
+                                                        },
+                                                        "second": 6,
+                                                        "op": "divide"
+                                                    },
+                                                    "op": "min"
+                                                },
+                                                "second": 1,
+                                                "op": "min"
+                                            },
+                                            "second": 0,
+                                            "op": "max"
+                                        },
+                                        "op": "max"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:waveform",
+                                        "waveform": "sine",
+                                        "wavelength": 5,
+                                        "amplitude": 6,
+                                        "phase": 0
+                                    },
+                                    "op": "multiply"
+                                },
+                                "op": "add"
+                            },
+                            "op": "multiply"
+                        },
+                        "x": {
+                            "type": "ko_backpacked:waveform",
+                            "waveform": "sine",
+                            "wavelength": 61,
+                            "amplitude": 6,
+                            "phase": 0
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": -0.24,
+                        "y": -0.06,
+                        "z": -0.08
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/sculk_heart_right"
+                    },
+                    {
+                        "type": "ko_backpacked:conditional",
+                        "condition": {
+                            "type": "ko_backpacked:test_value",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 70,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": 0,
+                                                    "op": "add"
+                                                },
+                                                "second": 5,
+                                                "op": "divide"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": 14,
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -1,
+                                                        "op": "multiply"
+                                                    },
+                                                    "op": "add"
+                                                },
+                                                "second": 5,
+                                                "op": "divide"
+                                            },
+                                            "op": "min"
+                                        },
+                                        "second": 1,
+                                        "op": "min"
+                                    },
+                                    "second": 0,
+                                    "op": "max"
+                                },
+                                "second": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:tick_count"
+                                                        },
+                                                        "second": 70,
+                                                        "op": "positive_modulo"
+                                                    },
+                                                    "second": -18,
+                                                    "op": "add"
+                                                },
+                                                "second": 6,
+                                                "op": "divide"
+                                            },
+                                            "second": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:and",
+                                                    "first": 34,
+                                                    "second": {
+                                                        "type": "ko_backpacked:and",
+                                                        "first": {
+                                                            "type": "ko_backpacked:and",
+                                                            "first": {
+                                                                "type": "ko_backpacked:tick_count"
+                                                            },
+                                                            "second": 70,
+                                                            "op": "positive_modulo"
+                                                        },
+                                                        "second": -1,
+                                                        "op": "multiply"
+                                                    },
+                                                    "op": "add"
+                                                },
+                                                "second": 6,
+                                                "op": "divide"
+                                            },
+                                            "op": "min"
+                                        },
+                                        "second": 1,
+                                        "op": "min"
+                                    },
+                                    "second": 0,
+                                    "op": "max"
+                                },
+                                "op": "max"
+                            },
+                            "second": 0.15,
+                            "comparison": "greater_than_or_equal"
+                        },
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:draw_model",
+                                "model": "ko_backpacked:ko_backpacked/sculk_heart_tips2"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

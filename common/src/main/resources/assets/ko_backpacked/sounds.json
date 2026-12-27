@@ -1,0 +1,20 @@
+{
+    "item.backpack.place": {
+        "subtitle": "subtitle.ko_backpacked.backpack.place",
+        "sounds": [
+            {
+                "name": "minecraft:item.armor.equip_leather",
+                "type": "event"
+            }
+        ]
+    },
+    "augment.ko_backpacked.lootbound.take_item": {
+        "subtitle": "subtitle.ko_backpacked.augment.lootbound.take_item",
+        "sounds": [
+            {
+                "name": "minecraft:entity.item.pickup",
+                "type": "event"
+            }
+        ]
+    }
+}

@@ -1,0 +1,823 @@
+{
+    "shelf_offset": [
+        0,
+        0,
+        0
+    ],
+    "bobbing": false,
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                75,
+                -45,
+                0
+            ],
+            "translation": [
+                0.75,
+                6.75,
+                3.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -45,
+                0
+            ],
+            "translation": [
+                -0.5,
+                4.5,
+                0.5
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "translation": [
+                0,
+                4.75,
+                -2.5
+            ]
+        },
+        "gui": {
+            "rotation": [
+                30,
+                35,
+                0
+            ],
+            "translation": [
+                -1.25,
+                4.25,
+                0
+            ],
+            "scale": [
+                1.1,
+                1.1,
+                1.1
+            ]
+        },
+        "head": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                14.5,
+                2.5
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -180,
+                0
+            ],
+            "translation": [
+                0,
+                3.5,
+                1
+            ]
+        },
+        "on_shelf": {
+            "translation": [
+                0,
+                1.25,
+                -4
+            ]
+        }
+    },
+    "renderer": {
+        "type": "ko_backpacked:advanced",
+        "functions": [
+            {
+                "type": "ko_backpacked:draw_model",
+                "model": "ko_backpacked:ko_backpacked/end_crystal"
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:inverted",
+                    "condition": {
+                        "type": "ko_backpacked:test_value",
+                        "first": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:tick_count"
+                            },
+                            "second": 110,
+                            "op": "positive_modulo"
+                        },
+                        "second": 4,
+                        "comparison": "less_than"
+                    }
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/end_crystal_eyes"
+                    },
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:and",
+                                            "first": {
+                                                "type": "ko_backpacked:and",
+                                                "first": {
+                                                    "type": "ko_backpacked:waveform",
+                                                    "waveform": "sine",
+                                                    "wavelength": 140,
+                                                    "amplitude": 1.6,
+                                                    "phase": 0
+                                                },
+                                                "second": {
+                                                    "type": "ko_backpacked:waveform",
+                                                    "waveform": "sine",
+                                                    "wavelength": 51.8,
+                                                    "amplitude": 0.9,
+                                                    "phase": 0
+                                                },
+                                                "op": "add"
+                                            },
+                                            "second": 1,
+                                            "op": "min"
+                                        },
+                                        "second": -1,
+                                        "op": "max"
+                                    },
+                                    "second": 0.0513,
+                                    "op": "multiply"
+                                },
+                                "y": 0,
+                                "z": 0
+                            },
+                            {
+                                "type": "ko_backpacked:draw_model",
+                                "model": "ko_backpacked:ko_backpacked/end_crystal_pupils"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": 0,
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 20,
+                                "amplitude": 0.4,
+                                "phase": 0
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "z": 0
+                    },
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": 0.2893,
+                                "z": 0.1538
+                            },
+                            {
+                                "type": "ko_backpacked:rotate_matrix",
+                                "y": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:tick_count"
+                                        },
+                                        "second": 3,
+                                        "op": "multiply"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:entity_data",
+                                            "property": "walk_position"
+                                        },
+                                        "second": 8,
+                                        "op": "multiply"
+                                    },
+                                    "op": "add"
+                                }
+                            },
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": -0.2892,
+                                "z": -0.1537
+                            },
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": 0.2893,
+                                        "z": 0.1538
+                                    },
+                                    {
+                                        "type": "ko_backpacked:rotate_matrix",
+                                        "x": 55
+                                    },
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": -0.2892,
+                                        "z": -0.1537
+                                    },
+                                    {
+                                        "type": "ko_backpacked:push_matrix",
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": 0.2893,
+                                                "z": 0.1538
+                                            },
+                                            {
+                                                "type": "ko_backpacked:rotate_matrix",
+                                                "y": 45
+                                            },
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": -0.2892,
+                                                "z": -0.1537
+                                            },
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/end_crystal_outer"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": 0.2893,
+                                "z": 0.1538
+                            },
+                            {
+                                "type": "ko_backpacked:rotate_matrix",
+                                "y": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:tick_count"
+                                        },
+                                        "second": -4,
+                                        "op": "multiply"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:entity_data",
+                                            "property": "walk_position"
+                                        },
+                                        "second": 8,
+                                        "op": "multiply"
+                                    },
+                                    "op": "add"
+                                }
+                            },
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": -0.2892,
+                                "z": -0.1537
+                            },
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": 0.2893,
+                                        "z": 0.1538
+                                    },
+                                    {
+                                        "type": "ko_backpacked:rotate_matrix",
+                                        "x": 55
+                                    },
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": -0.2892,
+                                        "z": -0.1537
+                                    },
+                                    {
+                                        "type": "ko_backpacked:push_matrix",
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": 0.2893,
+                                                "z": 0.1538
+                                            },
+                                            {
+                                                "type": "ko_backpacked:rotate_matrix",
+                                                "y": 45
+                                            },
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": -0.2892,
+                                                "z": -0.1537
+                                            },
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/end_crystal_inner"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "ko_backpacked:push_matrix",
+                        "functions": [
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": 0.2893,
+                                "z": 0.1538
+                            },
+                            {
+                                "type": "ko_backpacked:rotate_matrix",
+                                "y": {
+                                    "type": "ko_backpacked:and",
+                                    "first": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:tick_count"
+                                        },
+                                        "second": 5,
+                                        "op": "multiply"
+                                    },
+                                    "second": {
+                                        "type": "ko_backpacked:and",
+                                        "first": {
+                                            "type": "ko_backpacked:entity_data",
+                                            "property": "walk_position"
+                                        },
+                                        "second": 8,
+                                        "op": "multiply"
+                                    },
+                                    "op": "add"
+                                }
+                            },
+                            {
+                                "type": "ko_backpacked:translate_matrix",
+                                "x": 0,
+                                "y": -0.2892,
+                                "z": -0.1537
+                            },
+                            {
+                                "type": "ko_backpacked:push_matrix",
+                                "functions": [
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": 0.2893,
+                                        "z": 0.1538
+                                    },
+                                    {
+                                        "type": "ko_backpacked:rotate_matrix",
+                                        "x": 55
+                                    },
+                                    {
+                                        "type": "ko_backpacked:translate_matrix",
+                                        "x": 0,
+                                        "y": -0.2892,
+                                        "z": -0.1537
+                                    },
+                                    {
+                                        "type": "ko_backpacked:push_matrix",
+                                        "functions": [
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": 0.2893,
+                                                "z": 0.1538
+                                            },
+                                            {
+                                                "type": "ko_backpacked:rotate_matrix",
+                                                "y": 45
+                                            },
+                                            {
+                                                "type": "ko_backpacked:translate_matrix",
+                                                "x": 0,
+                                                "y": -0.2892,
+                                                "z": -0.1537
+                                            },
+                                            {
+                                                "type": "ko_backpacked:draw_model",
+                                                "model": "ko_backpacked:ko_backpacked/end_crystal_core"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 53,
+                                "amplitude": 7.2,
+                                "phase": 0
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 1.5,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 37,
+                                    "amplitude": 1.6,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.4,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 53,
+                                    "amplitude": 3.6,
+                                    "phase": -83.25220532012952
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/end_crystal_spark"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 62,
+                                "amplitude": 7.2,
+                                "phase": -77.91149780902687
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.7,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 43,
+                                    "amplitude": 1.6,
+                                    "phase": -81.05309046261667
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.4,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 62,
+                                    "amplitude": 3.6,
+                                    "phase": -175.30087007031045
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/end_crystal_spark"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 71,
+                                "amplitude": 7.2,
+                                "phase": -178.44246272390023
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 5.9,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 49,
+                                    "amplitude": 1.6,
+                                    "phase": -184.72564803107983
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.4,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 71,
+                                    "amplitude": 3.6,
+                                    "phase": -289.9690019263379
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/end_crystal_spark"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 80,
+                                "amplitude": 7.2,
+                                "phase": -301.5928947446202
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 8.100000000000001,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 55,
+                                    "amplitude": 1.6,
+                                    "phase": -311.0176727053895
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.4,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 80,
+                                    "amplitude": 3.6,
+                                    "phase": -427.25660088821195
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/end_crystal_spark"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:push_matrix",
+                "functions": [
+                    {
+                        "type": "ko_backpacked:translate_matrix",
+                        "x": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 89,
+                                "amplitude": 7.2,
+                                "phase": -447.36279387118657
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "y": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 10.3,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 61,
+                                    "amplitude": 1.6,
+                                    "phase": -459.9291644855457
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        },
+                        "z": {
+                            "type": "ko_backpacked:and",
+                            "first": {
+                                "type": "ko_backpacked:and",
+                                "first": 3.4,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 89,
+                                    "amplitude": 3.6,
+                                    "phase": -587.1636669559323
+                                },
+                                "op": "add"
+                            },
+                            "second": 0.0513,
+                            "op": "multiply"
+                        }
+                    },
+                    {
+                        "type": "ko_backpacked:draw_model",
+                        "model": "ko_backpacked:ko_backpacked/end_crystal_spark"
+                    }
+                ]
+            },
+            {
+                "type": "ko_backpacked:conditional",
+                "condition": {
+                    "type": "ko_backpacked:test_value",
+                    "first": {
+                        "type": "ko_backpacked:and",
+                        "first": {
+                            "type": "ko_backpacked:tick_count"
+                        },
+                        "second": 4,
+                        "op": "positive_modulo"
+                    },
+                    "second": 1,
+                    "comparison": "less_than"
+                },
+                "functions": [
+                    {
+                        "type": "ko_backpacked:spawn_particle",
+                        "particle": {
+                            "type": "minecraft:portal"
+                        },
+                        "position": {
+                            "x": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 7.3,
+                                "amplitude": 0.45,
+                                "phase": 0
+                            },
+                            "y": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 11.9,
+                                "amplitude": 0.45,
+                                "phase": 0
+                            },
+                            "z": {
+                                "type": "ko_backpacked:and",
+                                "first": 0.25,
+                                "second": {
+                                    "type": "ko_backpacked:waveform",
+                                    "waveform": "sine",
+                                    "wavelength": 5.1,
+                                    "amplitude": 0.25,
+                                    "phase": 0
+                                },
+                                "op": "add"
+                            }
+                        },
+                        "motion": {
+                            "x": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 9.7,
+                                "amplitude": 0.5,
+                                "phase": 0
+                            },
+                            "y": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 6.1,
+                                "amplitude": 0.4,
+                                "phase": 0
+                            },
+                            "z": {
+                                "type": "ko_backpacked:waveform",
+                                "waveform": "sine",
+                                "wavelength": 13.3,
+                                "amplitude": 0.5,
+                                "phase": 0
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "unlock_challenge": {
+        "formatter": "ko_backpacked:incomplete_complete",
+        "challenge": {
+            "type": "ko_backpacked:kill_mob",
+            "mob": {
+                "minecraft:entity_type": "minecraft:ender_dragon"
+            },
+            "count": 1
+        }
+    }
+}

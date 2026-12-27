@@ -1,0 +1,7 @@
+// Modified by HolyfcMoly, 2026-12-27. Based on Backpacked by MrCrayfish (LGPL 2.1).
+package com.backpacked.client.gui;
+
+public enum ButtonAlignment
+{
+    LEFT, RIGHT
+}

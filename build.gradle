@@ -1,0 +1,155 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+base {
+    archivesName = 'ko-backpacked'
+}
+
+version = "${mod_version}+${minecraft_version}"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroupAndSubgroups('mezz.jei')
+            includeGroupAndSubgroups('net.mezzdev')
+        }
+    }
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/releases/'
+        content {
+            includeGroup('com.terraformersmc')
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    implementation 'com.electronwill.night-config:toml:3.8.3'
+    include 'com.electronwill.night-config:core:3.8.3'
+    include 'com.electronwill.night-config:toml:3.8.3'
+    compileOnly "mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}"
+    compileOnly('com.terraformersmc:modmenu:22.0.0-rc.3') { transitive = false }
+    // Runs the game with JEI: gradlew runClientGameTest -Pjei=32.5.0.16 -Pfabric_version=0.169.4+26.4
+    if(findProperty('jei')) {
+        runtimeOnly "mezz.jei:jei-${jei_minecraft_version}-fabric:${jei}"
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['common/src/main/java', 'fabric/src/main/java']
+        resources.srcDirs = [
+            'common/src/main/resources',
+            'fabric/src/main/resources',
+            'fabric/src/generated/resources'
+        ]
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'ko_backpacked_test'
+        enableGameTests = false
+    }
+
+    configureDataGeneration {
+        outputDirectory.set(file('fabric/src/generated/resources'))
+    }
+}
+
+dependencies {
+    gametestCompileOnly "mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}"
+}
+
+loom {
+    accessWidenerPath = file('fabric/src/main/resources/ko_backpacked.accesswidener')
+    runs {
+        client {
+            client()
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}
+
+processResources {
+    def propertyNames = [
+        'mod_id', 'mod_name', 'mod_version', 'mod_desc',
+        'minecraft_version', 'java_version',
+        'fabric_loader_version', 'fabric_version', 'fabric_minecraft_version_range'
+    ]
+    def metadata = propertyNames.collectEntries { key -> [(key): providers.gradleProperty(key).get()] }
+    inputs.properties(metadata)
+
+    filesMatching(['fabric.mod.json', 'pack.mcmeta']) {
+        expand metadata
+    }
+
+    // gradlew runClientGameTest -Pplay: completes every challenge by playing, with small goals. Never use it for a JAR
+    inputs.property('play', project.hasProperty('play'))
+    if(project.hasProperty('play')) {
+        filesMatching('data/*/ko_backpacked/*.json') {
+            filter { it.replaceAll(/"count": *(\d\d+|[2-9])/, '"count": 2').replaceAll(/"total_distance": *\d+/, '"total_distance": 1000') }
+        }
+    }
+}
+if(project.hasProperty('play')) {
+    tasks.matching { it.name == 'runClientGameTest' }.configureEach { jvmArgs '-Dko_backpacked.test.play=true' }
+}
+
+// Same as the Minecraft launcher: without it the shader compiler of the game overflows the stack and the game closes without a message
+tasks.withType(net.fabricmc.loom.task.AbstractRunTask).configureEach { jvmArgs '-XX:StackShadowPages=32' }
+
+tasks.withType(Jar).configureEach {
+    from('LICENSE', 'NOTICE')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version.toInteger()
+}
+
+// Runs the finished JAR and the tests with the mods and settings of a copied game folder:
+// gradlew runModpackTest -Ppack=<folder with mods and config outside of build, which Gradle would empty>
+if(findProperty('pack')) {
+    configurations { modpackTest { transitive = false } }
+    dependencies { modpackTest fabricApi.module('fabric-client-gametest-api-v1', fabric_version) }
+    def testJar = tasks.register('gametestJar', Jar) {
+        archiveClassifier = 'gametest'
+        destinationDirectory = layout.buildDirectory.dir('tmp')
+        from sourceSets.gametest.output
+    }
+    tasks.register('runModpackTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.from(tasks.named('jar'), testJar, configurations.modpackTest)
+        runDir = file(pack)
+        doNotTrackState('Crash Assistant keeps files of the pack locked')
+        doFirst {
+            // The copied options may start the game in fullscreen, which takes over the screen of the player
+            def options = file("$pack/options.txt")
+            options.text = (options.exists() ? options.readLines().findAll { !it.startsWith('fullscreen:') } : []).plus('fullscreen:false').join('\n')
+            def chloride = file("$pack/config/chloride-client.toml")
+            if(chloride.exists())
+                chloride.text = chloride.text.replace('mode = "FULLSCREEN"', 'mode = "WINDOWED"').replace('mode = "EXCLUSIVE_FULLSCREEN"', 'mode = "WINDOWED"').replace('mode = "BORDERLESS"', 'mode = "WINDOWED"')
+        }
+        jvmArgs.addAll('-XX:StackShadowPages=32', '-Dfabric.client.gametest', '-Dko_backpacked.test.modpack=true', '-Xmx8G', '-Dfabric.noGui=true')
+    }
+}

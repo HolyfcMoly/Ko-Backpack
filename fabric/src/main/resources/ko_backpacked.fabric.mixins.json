@@ -1,0 +1,26 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.backpacked.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "BlockMixin",
+        "EntityMixin",
+        "FabricItemEntityMixin",
+        "FabricPlayerMixin",
+        "LivingEntityMixin",
+        "PackRepositoryMixin",
+        "PoiTypesAccessor",
+        "ServerPacksSourceMixin"
+    ],
+    "client": [
+        "client.AvatarRendererMixin",
+        "client.CreateWorldScreenMixin",
+        "client.WanderingTraderRendererMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1,
+        "maxShiftBy": 1
+  }
+}
+  
