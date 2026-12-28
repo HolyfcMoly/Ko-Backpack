@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1+26.4
+
+### Fixed
+
+- Augments no longer disappear from the backpack when all augment bays are unlocked in the settings.
+
 ## 1.0.0+26.4
 
 For Minecraft 26.4 or 26.4.1. Requires Java 25, Fabric Loader 0.20.1 or newer and Fabric API 0.169.4+26.4 or newer. JEI 32.5.0.16 is optional.

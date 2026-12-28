@@ -122,6 +122,7 @@ public final class GameplayGameTest implements FabricClientGameTest
                 testFaces(context, world);
                 testFrames(context, world);
                 testLargest(context, world);
+                testAllAugmentBays(context, world);
                 testOtherPlayer(context, world);
                 testShulkerBox(context, world);
                 testShelves(context, world);
@@ -405,6 +406,31 @@ public final class GameplayGameTest implements FabricClientGameTest
         });
     }
 
+    /** The setting that unlocks all augment bays shows them, and turning it off locks them again */
+    private static void testAllAugmentBays(ClientGameTestContext context, TestSingleplayerContext world)
+    {
+        for(boolean all : new boolean[]{true, false})
+        {
+            world.getServer().runOnServer(server -> {
+                setValue(Config.BACKPACK.augmentBays.unlockAllAugmentBays, all);
+                BackpackHelper.getBackpackStack(player(server), 0).set(ModDataComponents.UNLOCKABLE_AUGMENT_BAYS, new UnlockableSlots(3));
+                BackpackItem.openBackpack(player(server), player(server), 0);
+            });
+            context.waitForScreen(BackpackScreen.class);
+            context.waitTicks(4);
+            context.takeScreenshot("augment_bays_" + (all ? "all" : "locked"));
+            context.runOnClient(client -> {
+                long buttons = client.gui.screen().children().stream().filter(child -> child instanceof FrameworkButton button && button.getWidth() == 20 && button.getHeight() == 20).count();
+                check(buttons == 3, "3 augment buttons with all bays unlocked = " + all + ", found " + buttons);
+                var bays = ((BackpackContainerMenu) client.player.containerMenu).getAugmentBayController();
+                check(IntStream.range(0, 3).allMatch(bay -> bays.isSlotUnlocked(bay) == all), "the state of the bays with all bays unlocked = " + all);
+            });
+            context.setScreen(() -> null);
+            context.waitTicks(2);
+        }
+        world.getServer().runOnServer(GameplayGameTest::resetBackpack);
+    }
+
     /** Only the owner unlocks the slots of a worn backpack, everyone unlocks those in a dock */
     private static void testOtherPlayer(ClientGameTestContext context, TestSingleplayerContext world)
     {
@@ -603,7 +629,7 @@ public final class GameplayGameTest implements FabricClientGameTest
     }
 
     /** Only in memory, the file of the settings is not changed */
-    private static void setValue(ConfigValue<Integer> setting, int value)
+    private static <T> void setValue(ConfigValue<T> setting, T value)
     {
         try
         {
