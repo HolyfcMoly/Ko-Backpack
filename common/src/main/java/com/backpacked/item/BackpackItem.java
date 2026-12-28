@@ -33,10 +33,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Objects;
 
 public class BackpackItem extends Item
 {
+    // Not UnlockableSlots.ALL: it has no count, and the backpack screen creates a button for each bay
+    private static final UnlockableSlots ALL_AUGMENT_BAYS = new UnlockableSlots(3).unlockSlots(List.of(0, 1, 2));
+
     public static final Component BACKPACK_TRANSLATION = Component.translatable("container.backpack");
     public static final Component BACKPACK_MANAGEMENT_TRANSLATION = Component.translatable("container.backpack_management");
     public static final Component NO_MORE_BACKPACK_SLOTS_TRANSLATION = Component.translatable("ko_backpacked.gui.no_more_backpack_slots");
@@ -83,7 +87,7 @@ public class BackpackItem extends Item
 
     public int getMaxAugmentBays(ItemStack stack)
     {
-        return 3;
+        return ALL_AUGMENT_BAYS.getMaxSlots();
     }
 
     @Override
@@ -179,7 +183,7 @@ public class BackpackItem extends Item
             return null;
 
         if(Config.BACKPACK.augmentBays.unlockAllAugmentBays.get())
-            return UnlockableSlots.ALL;
+            return ALL_AUGMENT_BAYS;
 
         // If missing, create the component
         UnlockableSlots slots = stack.get(ModDataComponents.UNLOCKABLE_AUGMENT_BAYS);
